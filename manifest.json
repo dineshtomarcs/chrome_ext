@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Chrome Extension",
+    "version": "1.0",
+    "description": "A sample Chrome extension using React and Vite",
+    "action": {
+        "default_popup": "index.html"
+    },
+    "background": {
+        "service_worker": "public/background.ts"
+    },
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "https://www.inventive.ai/"
+    ],
+    "content_scripts": [
+        {
+            "matches": ["https://www.inventive.ai/*"],
+            "js": ["public/content-script.ts"]
+        }
+    ]
+}
